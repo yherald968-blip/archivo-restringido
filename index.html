@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARCHIVO_001</title>
+
+<style>
+body{
+    background:black;
+    color:#00ff66;
+    font-family:Consolas, monospace;
+    margin:0;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    text-align:center;
+}
+
+.container{
+    max-width:800px;
+    padding:20px;
+}
+
+h1{
+    animation:flicker 2s infinite;
+}
+
+#timer{
+    font-size:3em;
+    margin:20px 0;
+}
+
+#message{
+    opacity:0;
+    animation:fadeIn 4s forwards;
+    animation-delay:2s;
+}
+
+#link{
+    display:none;
+    margin-top:30px;
+}
+
+a{
+    color:#ff3333;
+    text-decoration:none;
+    font-size:1.5em;
+}
+
+@keyframes flicker{
+    0%,100%{opacity:1;}
+    50%{opacity:0.7;}
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>ARCHIVO RESTRINGIDO</h1>
+
+    <div id="timer">CARGANDO...</div>
+
+    <p id="message">
+        Si estás viendo esto, llegaste antes de tiempo.<br>
+        La transmisión aún no ha sido autorizada.
+    </p>
+
+    <div id="link">
+        <p>ACCESO CONCEDIDO</p>
+        <a href="https://youtu.be/UnUemTVWEFA" target="_blank">
+            ► ABRIR TRANSMISIÓN
+        </a>
+    </div>
+</div>
+
+<script>
+const objetivo = new Date("2026-06-20T13:00:00");
+
+function actualizar() {
+    const ahora = new Date();
+    const diferencia = objetivo - ahora;
+
+    if (diferencia <= 0) {
+        document.getElementById("timer").style.display = "none";
+        document.getElementById("message").innerHTML =
+            "La señal ha sido liberada.";
+        document.getElementById("link").style.display = "block";
+        return;
+    }
+
+    const dias = Math.floor(diferencia / (1000*60*60*24));
+    const horas = Math.floor((diferencia / (1000*60*60)) % 24);
+    const minutos = Math.floor((diferencia / (1000*60)) % 60);
+    const segundos = Math.floor((diferencia / 1000) % 60);
+
+    document.getElementById("timer").innerHTML =
+        `${dias}d ${horas}h ${minutos}m ${segundos}s`;
+}
+
+actualizar();
+setInterval(actualizar, 1000);
+</script>
+
+</body>
+</html>
